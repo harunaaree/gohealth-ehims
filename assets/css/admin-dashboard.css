@@ -1,0 +1,1683 @@
+:root {
+    font-family: Inter, "Segoe UI", Arial, sans-serif;
+    color: #172b4d;
+    background: #f3f7fa;
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    --gohealth-navy: #123b70;
+    --gohealth-navy-dark: #102d50;
+    --gohealth-heading: #173655;
+    --gohealth-teal: #126a78;
+    --gohealth-teal-hover: #0e5969;
+    --gohealth-teal-accent: #20a394;
+    --gohealth-light-blue: #eaf3ff;
+    --gohealth-blue-panel: #f3f8fd;
+    --gohealth-focus: #38bdf8;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    min-width: 320px;
+    min-height: 100vh;
+    margin: 0;
+}
+
+button,
+a {
+    font: inherit;
+}
+
+a {
+    color: inherit;
+}
+
+.dashboard-shell {
+    min-height: 100vh;
+}
+
+.sidebar {
+    position: fixed;
+    inset: 0 auto 0 0;
+    display: flex;
+    width: 264px;
+    flex-direction: column;
+    padding: 28px 18px 18px;
+    border-right: 1px solid #e8edf4;
+    background: #fff;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 10px 32px;
+    color: var(--gohealth-navy);
+    text-decoration: none;
+}
+
+.brand-mark {
+    display: block;
+    width: 42px;
+    height: 42px;
+    flex: 0 0 42px;
+    object-fit: contain;
+}
+
+.brand strong,
+.brand small {
+    display: block;
+}
+
+.brand strong {
+    font-size: 15px;
+    letter-spacing: .06em;
+}
+
+.brand small {
+    margin-top: 3px;
+    color: #77869b;
+    font-size: 11px;
+    letter-spacing: .2em;
+}
+
+.navigation {
+    display: grid;
+    align-content: start;
+    gap: 6px;
+}
+
+.navigation-heading {
+    margin: 0 10px 7px;
+    color: #8795a9;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .13em;
+}
+
+.secondary-heading {
+    margin-top: 27px;
+}
+
+.navigation-link {
+    display: flex;
+    min-height: 44px;
+    align-items: center;
+    gap: 12px;
+    padding: 9px 10px;
+    border-radius: 8px;
+    color: #53647b;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.navigation-link.is-current {
+    background: var(--gohealth-light-blue);
+    color: var(--gohealth-teal);
+}
+
+.navigation-link.is-disabled {
+    cursor: default;
+    font-weight: 500;
+}
+
+.nav-icon {
+    display: inline-grid;
+    width: 20px;
+    flex: 0 0 20px;
+    place-items: center;
+    color: #7d8ba0;
+    font-size: 17px;
+}
+
+.is-current .nav-icon {
+    color: var(--gohealth-teal);
+}
+
+.coming-soon {
+    margin-left: auto;
+    color: #8b97a8;
+    font-size: 9px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.sidebar-footer {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: auto;
+    padding: 17px 5px 3px;
+    border-top: 1px solid #edf0f5;
+}
+
+.user-avatar {
+    display: grid;
+    width: 36px;
+    height: 36px;
+    flex: 0 0 36px;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--gohealth-light-blue);
+    color: var(--gohealth-teal);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.user-summary {
+    display: grid;
+    min-width: 0;
+    gap: 3px;
+}
+
+.user-summary strong {
+    overflow: hidden;
+    color: #293d59;
+    font-size: 12px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.user-summary span {
+    color: #77869b;
+    font-size: 11px;
+}
+
+.sidebar-footer form {
+    margin-left: auto;
+}
+
+.logout-button {
+    width: 34px;
+    height: 34px;
+    border: 0;
+    border-radius: 7px;
+    background: transparent;
+    color: #687a91;
+    cursor: pointer;
+    font-size: 19px;
+}
+
+.logout-button:hover {
+    background: #f1f5fa;
+    color: var(--gohealth-teal);
+}
+
+.main-content {
+    width: min(100% - 264px, 1720px);
+    min-height: 100vh;
+    margin-left: 264px;
+    padding: 36px clamp(24px, 3.2vw, 56px) 28px;
+}
+
+.page-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 32px;
+}
+
+.eyebrow {
+    margin: 0 0 10px;
+    color: var(--gohealth-teal);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .16em;
+}
+
+h1,
+h2,
+h3,
+p {
+    margin-top: 0;
+}
+
+.page-header h1 {
+    margin-bottom: 9px;
+    color: var(--gohealth-heading);
+    font-size: clamp(24px, 3vw, 32px);
+    letter-spacing: -.03em;
+}
+
+.welcome-message {
+    margin-bottom: 0;
+    color: #74839a;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.role-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 13px;
+    border: 1px solid #dfe9f5;
+    border-radius: 999px;
+    background: #fff;
+    color: #385977;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #35a879;
+}
+
+.statistics-section {
+    margin-bottom: 24px;
+}
+
+.section-heading {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    margin-bottom: 17px;
+}
+
+.section-heading h2 {
+    margin-bottom: 5px;
+    color: var(--gohealth-navy);
+    font-size: 17px;
+}
+
+.section-heading p {
+    margin-bottom: 0;
+    color: #8491a4;
+    font-size: 12px;
+}
+
+.statistics-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 17px;
+}
+
+.stat-card {
+    min-height: 171px;
+    padding: 20px 21px;
+    border: 1px solid #e7edf4;
+    border-radius: 12px;
+    background: var(--gohealth-blue-panel);
+    box-shadow: 0 5px 18px #2b45610a;
+}
+
+.stat-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.stat-icon {
+    display: grid;
+    width: 34px;
+    height: 34px;
+    place-items: center;
+    border-radius: 9px;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.total-icon {
+    background: var(--gohealth-light-blue);
+    color: var(--gohealth-teal);
+}
+
+.active-icon {
+    background: #e9f7f0;
+    color: #25885e;
+}
+
+.inactive-icon {
+    background: #fff1f1;
+    color: #b43636;
+}
+
+.stat-caption {
+    color: #96a2b2;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: .1em;
+}
+
+.stat-value {
+    margin: 17px 0 3px;
+    color: var(--gohealth-navy-dark);
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: -.04em;
+}
+
+.stat-card h3 {
+    margin-bottom: 0;
+    color: #7c899b;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.error-message {
+    padding: 15px 17px;
+    border: 1px solid #f1cccc;
+    border-radius: 9px;
+    background: #fff4f4;
+    color: #8b3434;
+    font-size: 13px;
+}
+
+.dashboard-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 20px;
+    border: 1px solid #dceaf8;
+    border-radius: 11px;
+    background: var(--gohealth-blue-panel);
+}
+
+.note-icon {
+    display: grid;
+    width: 28px;
+    height: 28px;
+    flex: 0 0 28px;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--gohealth-light-blue);
+    color: var(--gohealth-teal);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.dashboard-note h2 {
+    margin: 1px 0 5px;
+    color: var(--gohealth-navy);
+    font-size: 13px;
+}
+
+.dashboard-note p {
+    margin-bottom: 0;
+    color: #68809a;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.page-footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 42px;
+    padding-top: 16px;
+    border-top: 1px solid #e5ebf2;
+    color: #98a4b3;
+    font-size: 10px;
+    letter-spacing: .04em;
+}
+
+.record-panel {
+    margin-bottom: 24px;
+    padding: 24px;
+    border: 1px solid #e7edf4;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 5px 18px #2b45610a;
+}
+
+.record-panel-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 18px;
+    margin-bottom: 17px;
+}
+
+.record-panel-heading h2 {
+    margin-bottom: 5px;
+    color: var(--gohealth-navy);
+    font-size: 16px;
+}
+
+.record-panel-heading p {
+    margin-bottom: 0;
+    color: #8491a4;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.lga-chart-panel {
+    background: var(--gohealth-blue-panel);
+}
+
+.lga-chart {
+    display: grid;
+    gap: 12px;
+}
+
+.lga-chart-row {
+    display: grid;
+    grid-template-columns: minmax(90px, 140px) minmax(0, 1fr) 58px;
+    align-items: center;
+    gap: 14px;
+}
+
+.lga-chart-label {
+    overflow: hidden;
+    color: var(--gohealth-navy);
+    font-size: 12px;
+    font-weight: 600;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.lga-chart-track {
+    display: block;
+    height: 12px;
+    overflow: hidden;
+    border-radius: 999px;
+    background: #dceaf5;
+}
+
+.lga-chart-bar {
+    display: block;
+    height: 100%;
+    min-width: 0;
+    border-radius: inherit;
+    background: var(--gohealth-teal);
+}
+
+.lga-chart-count {
+    color: var(--gohealth-navy-dark);
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+    font-weight: 700;
+    text-align: right;
+}
+
+.record-search {
+    display: flex;
+    align-items: end;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.record-search .form-field {
+    display: grid;
+    min-width: 180px;
+    gap: 6px;
+}
+
+.record-search .search-text-field {
+    flex: 1 1 220px;
+}
+
+.record-search label,
+.record-edit-form label {
+    color: #354c68;
+    font-size: 12px;
+    font-weight: 650;
+}
+
+.record-search input,
+.record-search select,
+.record-edit-form input,
+.record-edit-form select {
+    width: 100%;
+    min-height: 41px;
+    padding: 9px 11px;
+    border: 1px solid #ccd6e2;
+    border-radius: 7px;
+    background: #fff;
+    color: #243b57;
+    font: inherit;
+    font-size: 13px;
+}
+
+.record-search input:focus,
+.record-search select:focus,
+.record-edit-form input:focus,
+.record-edit-form select:focus {
+    border-color: var(--gohealth-teal-accent);
+    outline: 3px solid rgb(32 163 148 / 14%);
+}
+
+.primary-button,
+.primary-link {
+    display: inline-flex;
+    min-height: 41px;
+    align-items: center;
+    justify-content: center;
+    padding: 0 15px;
+    border: 0;
+    border-radius: 7px;
+    background: var(--gohealth-teal);
+    color: #fff;
+    cursor: pointer;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 650;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.primary-button:hover,
+.primary-link:hover {
+    background: var(--gohealth-teal-hover);
+}
+
+.secondary-link {
+    display: inline-flex;
+    min-height: 38px;
+    align-items: center;
+    color: var(--gohealth-teal);
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.secondary-link:hover {
+    text-decoration: underline;
+}
+
+.table-panel {
+    padding-bottom: 12px;
+}
+
+.table-scroll {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.data-table th {
+    padding: 11px 12px;
+    border-bottom: 1px solid #e8edf4;
+    background: var(--gohealth-blue-panel);
+    color: var(--gohealth-navy);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .04em;
+    white-space: nowrap;
+}
+
+.data-table td {
+    padding: 13px 12px;
+    border-bottom: 1px solid #edf1f5;
+    color: #435771;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.data-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.reference-cell {
+    color: var(--gohealth-teal) !important;
+    font-weight: 700;
+}
+
+.status-label {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 9px;
+    border-radius: 999px;
+    font-size: 10px;
+    font-weight: 650;
+}
+
+.status-active {
+    background: #e9f7f0;
+    color: #25885e;
+}
+
+.status-inactive {
+    background: #fbe8e8;
+    color: #982c2c;
+}
+
+.table-action a {
+    color: var(--gohealth-teal);
+    font-weight: 650;
+    text-decoration: none;
+}
+
+.table-action a:hover {
+    text-decoration: underline;
+}
+
+.empty-state {
+    margin: 0;
+    padding: 30px 12px;
+    color: #8491a4;
+    font-size: 13px;
+    text-align: center;
+}
+
+.pagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 13px 12px 2px;
+    border-top: 1px solid #edf1f5;
+    color: #77869b;
+    font-size: 11px;
+}
+
+.pagination > div {
+    display: flex;
+    gap: 14px;
+}
+
+.pagination a {
+    color: var(--gohealth-teal);
+    font-weight: 650;
+    text-decoration: none;
+}
+
+.detail-panel,
+.edit-panel {
+    max-width: 850px;
+}
+
+.detail-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 24px;
+    margin: 0 0 20px;
+}
+
+.detail-grid > div {
+    padding: 15px 0;
+    border-bottom: 1px solid #edf1f5;
+}
+
+.detail-grid dt {
+    margin-bottom: 7px;
+    color: #8390a2;
+    font-size: 11px;
+}
+
+.detail-grid dd {
+    margin: 0;
+    color: #304762;
+    font-size: 13px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.record-edit-form {
+    display: grid;
+    max-width: 620px;
+    gap: 17px;
+}
+
+.record-edit-form .form-field {
+    display: grid;
+    gap: 7px;
+}
+
+.record-edit-form .form-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 4px;
+}
+
+.user-management-panel {
+    margin-bottom: 20px;
+}
+
+.user-create-form {
+    display: grid;
+    max-width: 620px;
+    gap: 17px;
+}
+
+.user-create-form .form-field {
+    display: grid;
+    gap: 7px;
+}
+
+.account-security-page {
+    display: grid;
+    min-height: 100vh;
+    place-items: center;
+    padding: 24px;
+}
+
+.account-security-panel {
+    width: min(100%, 560px);
+    padding: clamp(22px, 4vw, 36px);
+    border: 1px solid #e3ebf3;
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: 0 16px 42px #203b5a12;
+}
+
+.account-security-panel h1 {
+    margin-bottom: 10px;
+    color: var(--gohealth-navy);
+    font-size: clamp(23px, 4vw, 30px);
+}
+
+.account-security-panel > .welcome-message {
+    margin-bottom: 24px;
+}
+
+.account-security-form {
+    max-width: none;
+}
+
+.account-security-logout {
+    margin-top: 16px;
+}
+
+.account-security-logout button {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    font: inherit;
+}
+
+.temporary-password {
+    margin: 22px 0;
+    padding: 16px;
+    border: 1px solid #c9e8e4;
+    border-radius: 8px;
+    background: #f0faf8;
+    color: var(--gohealth-navy);
+    font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+    font-size: clamp(18px, 4vw, 24px);
+    font-weight: 700;
+    letter-spacing: .06em;
+    overflow-wrap: anywhere;
+    user-select: all;
+}
+
+.user-create-form label {
+    color: #354c68;
+    font-size: 12px;
+    font-weight: 650;
+}
+
+.user-create-form input {
+    width: 100%;
+    min-height: 41px;
+    padding: 9px 11px;
+    border: 1px solid #ccd6e2;
+    border-radius: 7px;
+    background: #fff;
+    color: #243b57;
+    font: inherit;
+    font-size: 13px;
+}
+
+.user-create-form input:focus {
+    border-color: var(--gohealth-teal-accent);
+    outline: 3px solid rgb(32 163 148 / 14%);
+}
+
+.user-create-form .form-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.user-status-form {
+    display: inline-flex;
+    margin: 0;
+}
+
+.user-status-form button {
+    min-height: 34px;
+    padding: 0 11px;
+    border: 1px solid #d7e2ee;
+    border-radius: 6px;
+    background: #fff;
+    color: var(--gohealth-teal);
+    cursor: pointer;
+    font: inherit;
+    font-size: 11px;
+    font-weight: 650;
+}
+
+.user-status-form button:hover {
+    background: var(--gohealth-light-blue);
+}
+
+.user-status-form button:disabled {
+    cursor: not-allowed;
+    opacity: .6;
+}
+
+.user-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.success-message {
+    padding: 15px 17px;
+    border: 1px solid #ccebdc;
+    border-radius: 9px;
+    background: #effaf4;
+    color: #256548;
+    font-size: 13px;
+}
+
+.form-help {
+    margin: -2px 0 0;
+    color: #8491a4;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.report-summary {
+    margin-bottom: 25px;
+}
+
+.report-panel {
+    margin-bottom: 20px;
+}
+
+.report-filters {
+    margin: 3px 0 20px;
+}
+
+.report-filters .form-field {
+    display: grid;
+    min-width: 145px;
+    gap: 6px;
+}
+
+.report-filters .report-search-field {
+    flex: 1 1 180px;
+}
+
+.report-filters label {
+    color: #354c68;
+    font-size: 12px;
+    font-weight: 650;
+}
+
+.report-filters input,
+.report-filters select {
+    width: 100%;
+    min-height: 41px;
+    padding: 9px 11px;
+    border: 1px solid #ccd6e2;
+    border-radius: 7px;
+    background: #fff;
+    color: #243b57;
+    font: inherit;
+    font-size: 13px;
+}
+
+.report-filters input:focus,
+.report-filters select:focus {
+    border-color: var(--gohealth-teal-accent);
+    outline: 3px solid rgb(32 163 148 / 14%);
+}
+
+.report-clear-link {
+    padding: 0 5px;
+}
+
+.report-print-button {
+    flex: 0 0 auto;
+}
+
+.report-table-scroll {
+    margin-top: 5px;
+}
+
+.report-table {
+    min-width: 650px;
+}
+
+.report-pagination {
+    margin-top: 12px;
+}
+
+.audit-panel {
+    margin-bottom: 20px;
+}
+
+.audit-filters {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(140px, 1fr));
+    align-items: end;
+    gap: 12px;
+    margin: 3px 0 20px;
+}
+
+.audit-filters .form-field {
+    display: grid;
+    min-width: 0;
+    gap: 6px;
+}
+
+.audit-filters label {
+    color: #354c68;
+    font-size: 12px;
+    font-weight: 650;
+}
+
+.audit-filters input,
+.audit-filters select {
+    width: 100%;
+    min-height: 41px;
+    padding: 9px 11px;
+    border: 1px solid #ccd6e2;
+    border-radius: 7px;
+    background: #fff;
+    color: #243b57;
+    font: inherit;
+    font-size: 13px;
+}
+
+.audit-filters input:focus,
+.audit-filters select:focus {
+    border-color: var(--gohealth-teal-accent);
+    outline: 3px solid rgb(32 163 148 / 14%);
+}
+
+.audit-print-button {
+    flex: 0 0 auto;
+}
+
+.audit-clear-link {
+    min-height: 41px;
+    padding: 0 5px;
+}
+
+.audit-table-scroll {
+    margin-top: 5px;
+}
+
+.audit-table {
+    min-width: 860px;
+}
+
+.audit-action-code {
+    display: block;
+    margin-top: 4px;
+    color: #8491a4;
+    font-size: 10px;
+}
+
+.audit-pagination {
+    margin-top: 12px;
+}
+
+.staff-dashboard {
+    display: grid;
+    place-items: start center;
+    padding: clamp(16px, 2.4vw, 36px);
+}
+
+.staff-shell {
+    width: min(100%, 1440px);
+}
+
+.staff-card {
+    padding: clamp(24px, 3vw, 48px);
+    border: 1px solid #e7edf4;
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: 0 8px 28px #2b45610d;
+}
+
+.staff-brand {
+    width: fit-content;
+    padding: 0;
+    margin-bottom: 32px;
+}
+
+.staff-card h1 {
+    margin-bottom: 10px;
+    color: var(--gohealth-heading);
+    font-size: clamp(24px, 5vw, 32px);
+}
+
+.staff-welcome {
+    margin-bottom: 20px;
+    color: #74839a;
+    font-size: 14px;
+    line-height: 1.65;
+    overflow-wrap: anywhere;
+}
+
+.staff-role-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    border: 1px solid #dfe9f5;
+    border-radius: 999px;
+    background: #fff;
+    color: #385977;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.staff-logout-button {
+    margin-top: 26px;
+}
+
+.staff-footer {
+    margin-top: 18px;
+    color: #98a4b3;
+    font-size: 10px;
+    letter-spacing: .06em;
+    text-align: center;
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    clip-path: inset(50%);
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+    outline: 3px solid var(--gohealth-focus);
+    outline-offset: 3px;
+}
+
+@media (max-width: 900px) {
+    .sidebar {
+        width: 220px;
+        padding-right: 13px;
+        padding-left: 13px;
+    }
+
+    .main-content {
+        width: calc(100% - 220px);
+        margin-left: 220px;
+        padding-right: 26px;
+        padding-left: 26px;
+    }
+
+    .statistics-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .stat-card {
+        min-height: 145px;
+    }
+
+    .staff-dashboard {
+        padding: 20px;
+    }
+}
+
+@media (max-width: 620px) {
+    .sidebar {
+        position: static;
+        width: 100%;
+        min-height: auto;
+        padding: 15px 16px 10px;
+        border-right: 0;
+        border-bottom: 1px solid #e8edf4;
+    }
+
+    .brand {
+        padding: 0 4px 14px;
+    }
+
+    .navigation {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 4px;
+    }
+
+    .navigation-heading {
+        grid-column: 1 / -1;
+        margin: 10px 5px 2px;
+    }
+
+    .secondary-heading {
+        margin-top: 12px;
+    }
+
+    .navigation-link {
+        min-height: 40px;
+        gap: 7px;
+        padding: 7px;
+        font-size: 11px;
+    }
+
+    .coming-soon {
+        font-size: 8px;
+    }
+
+    .sidebar-footer {
+        margin-top: 14px;
+        padding-top: 11px;
+    }
+
+    .main-content {
+        width: 100%;
+        min-height: auto;
+        margin-left: 0;
+        padding: 25px 17px 22px;
+    }
+
+    .page-header {
+        margin-bottom: 28px;
+    }
+
+    .role-badge {
+        padding: 8px 10px;
+        font-size: 10px;
+    }
+
+    .page-footer {
+        margin-top: 28px;
+    }
+
+    .record-panel {
+        padding: 16px 13px;
+    }
+
+    .statistics-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .staff-dashboard {
+        padding: 12px;
+    }
+
+    .lga-chart-row {
+        grid-template-columns: minmax(78px, 105px) minmax(0, 1fr) 45px;
+        gap: 9px;
+    }
+
+    .lga-chart-label,
+    .lga-chart-count {
+        font-size: 11px;
+    }
+
+    .record-panel-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .record-search {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .record-search .form-field {
+        min-width: 0;
+    }
+
+    .record-search .primary-button {
+        width: 100%;
+    }
+
+    .data-table th,
+    .data-table td {
+        padding-right: 9px;
+        padding-left: 9px;
+    }
+
+    .detail-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 390px) {
+    .navigation {
+        grid-template-columns: 1fr;
+    }
+
+    .navigation-heading {
+        grid-column: auto;
+    }
+
+    .navigation-link {
+        font-size: 12px;
+    }
+}
+
+@media print {
+    @page {
+        margin: 14mm;
+    }
+
+    :root,
+    body {
+        background: #fff;
+        color: #000;
+        font-family: Arial, sans-serif;
+        font-size: 10pt;
+    }
+
+    .sidebar,
+    .report-filters,
+    .report-print-button,
+    .report-pagination,
+    .report-role-badge,
+    .report-footer {
+        display: none !important;
+    }
+
+    .dashboard-shell,
+    .main-content,
+    .report-content {
+        width: 100%;
+        min-height: 0;
+        margin: 0;
+        padding: 0;
+    }
+
+    .page-header,
+    .report-page-header {
+        margin: 0 0 16px;
+    }
+
+    .page-header h1,
+    .section-heading h2,
+    .record-panel-heading h2 {
+        color: #000;
+    }
+
+    .welcome-message,
+    .section-heading p,
+    .record-panel-heading p {
+        color: #333;
+    }
+
+    .statistics-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+    .stat-card,
+    .report-panel {
+        border: 1px solid #999;
+        box-shadow: none;
+        break-inside: avoid;
+    }
+
+    .stat-card {
+        min-height: 0;
+        padding: 10px;
+    }
+
+    .report-breakdown-panel {
+        padding: 21px;
+    }
+
+    .stat-value {
+        color: #000;
+        font-size: 22pt;
+    }
+
+    .report-panel {
+        padding: 12px 0;
+    }
+
+    .report-table-scroll {
+        overflow: visible;
+    }
+
+    .report-table {
+        width: 100%;
+        min-width: 0;
+        border-collapse: collapse;
+    }
+
+    .report-table th,
+    .report-table td {
+        padding: 7px 6px;
+        border: 1px solid #999;
+        color: #000;
+        font-size: 9pt;
+        white-space: normal;
+    }
+
+    .audit-navigation,
+    .audit-filters,
+    .audit-print-button,
+    .audit-pagination,
+    .audit-role-badge,
+    .audit-footer {
+        display: none !important;
+    }
+
+    .audit-content {
+        width: 100%;
+        min-height: 0;
+        margin: 0;
+        padding: 0;
+    }
+
+    .audit-page-header {
+        margin: 0 0 16px;
+    }
+
+    .audit-panel {
+        padding: 12px 0;
+        border: 0;
+        box-shadow: none;
+    }
+
+    .audit-table-scroll {
+        overflow: visible;
+    }
+
+    .audit-table {
+        width: 100%;
+        min-width: 0;
+        border-collapse: collapse;
+    }
+
+    .audit-table th,
+    .audit-table td {
+        padding: 7px 5px;
+        border: 1px solid #999;
+        color: #000;
+        font-size: 8pt;
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+
+    .audit-action-code {
+        color: #333;
+        font-size: 7pt;
+    }
+
+    .status-label {
+        padding: 0;
+        background: transparent;
+        color: #000;
+    }
+
+    .page-footer {
+        display: none;
+    }
+}
+
+.hcp-button {
+    display: inline-flex;
+    min-height: 41px;
+    align-items: center;
+    justify-content: center;
+    padding: 0 15px;
+    border: 0;
+    border-radius: 7px;
+    background: var(--gohealth-teal);
+    color: #fff;
+    cursor: pointer;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 650;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.hcp-button:hover {
+    background: var(--gohealth-teal-hover);
+}
+
+.hcp-button-secondary {
+    border: 1px solid #d5deea;
+    background: #fff;
+    color: #445a75;
+}
+
+.hcp-button-secondary:hover {
+    background: #f4f7fb;
+}
+
+.hcp-alert {
+    margin: -20px 0 22px;
+    padding: 13px 16px;
+    border: 1px solid;
+    border-radius: 8px;
+    font-size: 13px;
+}
+
+.hcp-success {
+    border-color: #b7dfca;
+    background: #effaf4;
+    color: #216442;
+}
+
+.hcp-error {
+    border-color: #f1cccc;
+    background: #fff4f4;
+    color: #8b3434;
+}
+
+.hcp-panel {
+    margin-bottom: 20px;
+    padding: 21px;
+    border: 1px solid #e7edf4;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 5px 18px #2b45610a;
+}
+
+.hcp-panel h2 {
+    margin: 0 0 17px;
+    color: var(--gohealth-navy);
+    font-size: 16px;
+}
+
+.hcp-panel h2 + p {
+    margin-top: -10px;
+    color: #8491a4;
+    font-size: 12px;
+}
+
+.hcp-filter-form {
+    display: grid;
+    grid-template-columns: minmax(180px, 1.5fr) repeat(3, minmax(150px, 1fr)) auto;
+    align-items: end;
+    gap: 12px;
+}
+
+.hcp-filter-form label,
+.hcp-form label {
+    display: grid;
+    gap: 6px;
+    color: #354c68;
+    font-size: 12px;
+    font-weight: 650;
+}
+
+.hcp-filter-form input,
+.hcp-filter-form select,
+.hcp-form input,
+.hcp-form select {
+    width: 100%;
+    min-height: 41px;
+    padding: 9px 11px;
+    border: 1px solid #ccd6e2;
+    border-radius: 7px;
+    background: #fff;
+    color: #243b57;
+    font: inherit;
+    font-size: 13px;
+}
+
+.hcp-filter-form input:focus,
+.hcp-filter-form select:focus,
+.hcp-form input:focus,
+.hcp-form select:focus {
+    border-color: var(--gohealth-teal-accent);
+    outline: 3px solid rgb(32 163 148 / 14%);
+}
+
+.hcp-filter-actions,
+.hcp-form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+}
+
+.hcp-form-panel {
+    max-width: 760px;
+}
+
+.hcp-form {
+    display: grid;
+    gap: 17px;
+}
+
+.hcp-fixed-state {
+    margin: 0;
+    color: #354c68;
+    font-size: 13px;
+}
+
+.hcp-form-actions {
+    margin-top: 5px;
+}
+
+.hcp-section-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+}
+
+.hcp-section-heading p {
+    margin: -10px 0 17px;
+    color: #8491a4;
+    font-size: 12px;
+}
+
+.hcp-table-wrap {
+    overflow-x: auto;
+}
+
+.hcp-table {
+    width: 100%;
+    min-width: 760px;
+    border-collapse: collapse;
+}
+
+.hcp-table th,
+.hcp-table td {
+    padding: 12px 10px;
+    border-bottom: 1px solid #edf0f5;
+    color: #3d526d;
+    font-size: 12px;
+    text-align: left;
+    vertical-align: middle;
+}
+
+.hcp-table th {
+    background: var(--gohealth-blue-panel);
+    color: var(--gohealth-navy);
+    font-size: 10px;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+}
+
+.hcp-status {
+    display: inline-flex;
+    padding: 4px 8px;
+    border-radius: 999px;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.hcp-status-active {
+    background: #e9f7f0;
+    color: #25885e;
+}
+
+.hcp-status-inactive {
+    background: #fbe8e8;
+    color: #982c2c;
+}
+
+.hcp-row-actions {
+    white-space: nowrap;
+}
+
+.hcp-row-actions form {
+    display: inline;
+    margin-left: 9px;
+}
+
+.hcp-text-link,
+.hcp-text-button {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--gohealth-teal);
+    cursor: pointer;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 650;
+    text-decoration: none;
+}
+
+.hcp-pagination {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 17px;
+}
+
+.hcp-pagination a {
+    display: inline-grid;
+    min-width: 34px;
+    min-height: 34px;
+    place-items: center;
+    border: 1px solid #dce4ee;
+    border-radius: 6px;
+    color: #48607b;
+    font-size: 12px;
+    text-decoration: none;
+}
+
+.hcp-pagination a[aria-current="page"] {
+    border-color: var(--gohealth-teal);
+    background: var(--gohealth-light-blue);
+    color: var(--gohealth-teal);
+}
+
+@media (max-width: 1100px) {
+    .hcp-filter-form {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 620px) {
+    .hcp-filter-form {
+        grid-template-columns: 1fr;
+    }
+
+    .hcp-panel {
+        padding: 16px;
+    }
+
+    .page-header .hcp-button {
+        white-space: normal;
+    }
+}
