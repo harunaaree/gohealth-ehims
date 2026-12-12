@@ -1,0 +1,251 @@
+.id-card {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    width: 85.6mm;
+    height: 53.98mm;
+    overflow: hidden;
+    padding: 3mm;
+    border: 0.45mm solid #13877f;
+    border-radius: 2mm;
+    background: #fff;
+    color: #152f4a;
+    font-family: Arial, sans-serif;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+}
+
+.id-card-header {
+    display: flex;
+    align-items: center;
+    gap: 2.5mm;
+    min-height: 9mm;
+    padding-bottom: 2mm;
+    border-bottom: 0.5mm solid #20a394;
+    background: #123454;
+    color: #fff;
+}
+
+.id-card-mark {
+    display: block;
+    width: 8mm;
+    height: 8mm;
+    flex: 0 0 8mm;
+    object-fit: contain;
+}
+
+.id-card-header strong,
+.id-card-header span {
+    display: block;
+}
+
+.id-card-header strong {
+    color: #fff;
+    font-size: 9pt;
+    letter-spacing: 0.4pt;
+}
+
+.id-card-header span {
+    margin-top: 1mm;
+    color: #d3e6f4;
+    font-size: 5.5pt;
+}
+
+.id-card-content {
+    display: flex;
+    flex: 1;
+    gap: 3mm;
+    min-height: 0;
+    padding: 2.4mm 0 1.5mm;
+}
+
+.id-card-photo {
+    display: flex;
+    width: 21mm;
+    height: 29mm;
+    flex: 0 0 21mm;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border: 0.4mm solid #20a394;
+    background: #eaf3f9;
+    color: #345b70;
+    font-size: 6pt;
+    font-weight: 700;
+    letter-spacing: 0.5pt;
+}
+
+.id-card-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.id-card-details {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.id-card-name {
+    overflow: hidden;
+    margin: 0 0 1.3mm;
+    color: #123454;
+    font-size: 9pt;
+    font-weight: 700;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.id-card-reference {
+    margin: 0 0 1.5mm;
+}
+
+.id-card-reference span,
+.id-card-facts span {
+    display: block;
+    margin-bottom: 0.4mm;
+    color: #087c75;
+    font-size: 4.7pt;
+    font-weight: 700;
+    letter-spacing: 0.3pt;
+}
+
+.id-card-reference strong {
+    color: #087c75;
+    font-size: 7.3pt;
+}
+
+.id-card-facts {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 2mm;
+    row-gap: 1mm;
+    min-width: 0;
+}
+
+.id-card-facts p {
+    overflow: hidden;
+    margin: 0;
+    color: #193b55;
+    font-size: 5.7pt;
+    line-height: 1.2;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.id-card-facts p:nth-child(4) {
+    grid-column: 1 / -1;
+}
+
+.id-card-status {
+    align-self: flex-start;
+    margin: auto 0 0;
+    padding: 0.7mm 1.5mm;
+    border: 0.2mm solid #22804d;
+    border-radius: 1mm;
+    background: #e3f4e9;
+    color: #176438;
+    font-size: 5.5pt;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.id-card-status.status-active {
+    border-color: #22804d;
+    background: #e3f4e9;
+    color: #176438;
+}
+
+.id-card-status.status-inactive {
+    border-color: #b43636;
+    background: #fbe8e8;
+    color: #982c2c;
+}
+
+.id-card-footer {
+    padding-top: 1mm;
+    border-top: 0.25mm solid #20a394;
+    color: #48677c;
+    font-size: 4.6pt;
+    letter-spacing: 0.4pt;
+    text-align: right;
+}
+
+.id-card-preview {
+    max-width: 100%;
+    overflow: auto;
+    padding: 4mm;
+    background: #eaf3f9;
+}
+
+.id-card-preview-page {
+    max-width: 1100px;
+    min-height: 100vh;
+    margin: 0 auto;
+    padding: 32px;
+}
+
+.id-card-page-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.print-controls {
+    display: flex;
+    gap: 1rem;
+    margin: 1rem;
+}
+
+.print-controls button {
+    padding: 0.65rem 1rem;
+}
+
+@media print {
+    @page {
+        size: 85.6mm 53.98mm;
+        margin: 0;
+    }
+
+    html,
+    body {
+        width: 85.6mm;
+        height: 53.98mm;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #fff !important;
+    }
+
+    body * {
+        visibility: hidden !important;
+    }
+
+    #beneficiary-id-card,
+    #beneficiary-id-card * {
+        visibility: visible !important;
+    }
+
+    #beneficiary-id-card {
+        position: absolute;
+        top: 0;
+        left: 0;
+        margin: 0;
+        border-radius: 0;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    .print-controls {
+        display: none !important;
+    }
+}
+
+@media (max-width: 620px) {
+    .id-card-preview-page {
+        padding: 18px;
+    }
+}
